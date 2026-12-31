@@ -4,6 +4,10 @@ Director가 고른 원본에서 닫힌 흰 말풍선의 대사를 승인 대본�
 
 SFX·UI·간판·그림·말풍선 외곽선은 보존한다. 열린 풍선, 유색·질감 배경, 선과 글자가 붙은 곳은 따로 검토한다. 그래픽·SFX·그림 자체의 보수가 요청된 경우에만 [이미지 모델 후수정 양식](../harness/templates/post_selection_page_finish_request.md)을 쓴다.
 
+![흰 말풍선 일괄 물리 재식자 전후 및 안전 마스크 비교](assets/bulk_reletter_example.png)
+
+9페이지에서 ‘그레이구난’을 ‘그레이구는’으로 고쳤다. 아래의 연한 청록색은 안전 영역, 진한 청록색은 작업 영역이며 ‘찌릿—’과 로봇 화면의 ‘???’는 원본 그대로다.
+
 ## 준비와 실행
 
 Python 3.10+와 FreeType을 지원하는 Pillow, NumPy, SciPy, fontTools가 필요하다. [bulk_reletter.py](../harness/scripts/bulk_reletter.py)는 사용자가 지정한 글꼴 파일과 말풍선 좌표로 동작한다. 저장소 루트에서 실행한다.

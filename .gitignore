@@ -1,5 +1,7 @@
 # Generated media and provider outputs stay outside Git.
 *.png
+!docs/assets/
+!docs/assets/*.png
 *.jpg
 *.jpeg
 *.webp

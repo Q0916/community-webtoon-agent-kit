@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that the public kit is portable, text-first, and free of generated media."""
+"""Verify that the public kit is portable and limits media to small PNGs in docs/assets."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 
+ALLOWED_DOC_ASSETS_DIR = Path("docs") / "assets"
 MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4", ".mov", ".psd", ".clip"}
 REQUIRED = [
     "README.md",
@@ -36,8 +37,17 @@ def main() -> int:
             failures.append(f"missing: {relative}")
 
     media = [path for path in root.rglob("*") if path.is_file() and path.suffix.lower() in MEDIA_SUFFIXES]
+    doc_assets = []
     for path in media:
-        failures.append(f"media file tracked in kit: {path.relative_to(root)}")
+        if (
+            path.parent.relative_to(root) == ALLOWED_DOC_ASSETS_DIR
+            and path.suffix.lower() == ".png"
+            and not path.is_symlink()
+            and 1 <= path.stat().st_size <= 2_000_000
+        ):
+            doc_assets.append(path)
+        else:
+            failures.append(f"media outside the documentation PNG policy: {path.relative_to(root)}")
 
     for path in root.rglob("*"):
         if (
@@ -73,7 +83,7 @@ def main() -> int:
         for path in root.rglob("*")
         if path.is_file() and ".git" not in path.parts and "__pycache__" not in path.parts
     )
-    print(f"REPOSITORY_VERIFY_PASS files={files} media=0")
+    print(f"REPOSITORY_VERIFY_PASS files={files} doc_assets={len(doc_assets)} stray_media=0")
     return 0
 
 
