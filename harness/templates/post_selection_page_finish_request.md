@@ -1,7 +1,7 @@
 # Post-Selection Page Finish Request
 
-Status: experimental opt-in. Use only after a human selects the source page and confirms that its page structure, core acting, cast, and story beat already work.
-(실험적 선택 과정: 사람이 원본 페이지나 컷 후보를 직접 골라 구도·핵심 연기·인물·이야기 흐름이 이미 살아 있다고 확인한 뒤, 국소적인 식자나 세부 시각 수선이 필요할 때만 사용한다. 사용자가 기존 생성 글자를 그대로 유지하기로 결정한 경우에는 불필요하게 글자를 다시 덮어쓰지 않는다.)
+Use this optional image-model pass only for requested graphics, SFX or artwork repairs after the Director selects a page with approved composition, acting, cast and story beat. For dialogue alone, use [bulk relettering](../../docs/BULK_PHYSICAL_RELETTERING.md).
+흰 말풍선 대사만 고칠 때는 [일괄 물리 벡터 재식자](../../docs/BULK_PHYSICAL_RELETTERING.md)를 기본으로 한다. 이 양식은 구도·핵심 연기·인물·이야기 흐름이 맞는 선택본에서 그래픽·SFX·그림 보수를 요청받은 경우에만 사용한다. 기존 글자 유지 결정을 지킨다.
 
 ## Source
 
@@ -13,10 +13,10 @@ Status: experimental opt-in. Use only after a human selects the source page and 
 Do not overwrite the selected source. Produce a new candidate.
 (선택된 성공 원본 파일은 덮어쓰지 않고 보존하며, 수정본은 새 후보 경로로 생성한다.)
 
-## Replace All Visible Text
+## Text Within the Approved Repair
 
-When full lettering replacement is authorized, remove or replace every old readable speech bubble, thought bubble, caption, comment card, label, and SFX. Render only this final locked table. Metadata guides placement and must not render. If existing lettering is to be kept, omit this section.
-(글자 교체가 필요한 경우에만 아래 확정 표의 한국어 문구만 정확히 렌더링한다. 표의 메타데이터 컬럼은 위치 안내용이며 화면에 글자로 그려지면 안 된다.)
+List only text affected by the approved graphic repair. Preserve all other lettering. Omit this section when no lettering changes are authorized. Keep placement metadata off the page.
+승인된 그래픽 보수에 포함된 글자만 표에 적는다. 그 밖의 글자는 그대로 두고 위치 안내용 메타데이터는 그리지 않는다.
 
 | read_order | cut | text_owner | owner_role | attachment_hint | text_class | exact Korean text |
 |---:|---|---|---|---|---|---|

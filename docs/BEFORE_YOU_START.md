@@ -8,17 +8,19 @@
 
 ### 공개 저장소가 제공하는 도구와 별도 준비 환경
 
-- **공개 키트 포함 도구(Python 3.10+ 표준 라이브러리만 사용)**: `init_project.py`, `validate_project.py`, `provider_instruction_integrity.py`, `freeze_completion.py`, `verify_repository.py`
+- **기본 도구 5개(Python 3.10+ 표준 라이브러리만 사용)**: `init_project.py`, `validate_project.py`, `provider_instruction_integrity.py`, `freeze_completion.py`, `verify_repository.py`
+- 선택형 이미지 처리 스크립트 2개 중 [layout_primitives.py](PREDIVIDED_LAYOUT_GUIDE.md)는 Pillow가, [bulk_reletter.py](BULK_PHYSICAL_RELETTERING.md)는 Pillow·NumPy·SciPy·fontTools와 글꼴이 필요합니다.
 - **사용자 별도 설치·준비 대상**: 기본 실제 이미지 실행기인 `ima2-gen`(별도 설치)을 비롯해 백그라운드 생성 runner, 누적 receipt 분석기, 1-2컷 시트 분리·재배치 도구, 세로 원고 편집 환경, 커뮤니티 업로드용 무손실 분할·높이/용량 검사 도구는 공개 키트에 포함되지 않습니다.
 
-### 두 가지 제작 프로필의 구별
+### 세 가지 제작 프로필의 구별
 
-이 저장소는 이전 세대 작품을 재현하는 **전체 페이지 프로필**과 최신 **컷 시트 생성 후 세로 편집 방식**을 구별해 다룹니다.
+먼저 한 페이지 안에 대사와 반응을 함께 담을지, 컷마다 연기를 고른 뒤 세로로 조립할지 정합니다.
 
 1. **기존 전체 페이지 프로필**: 9월 12일 수학자툰, Amazon × OpenAI 사례 등 초기 작품의 재현 기준입니다. 공개 `validate_project.py`는 이 방식의 page ID 기준 잠금(`04_locks/`, `05_prompts/` 등)을 직접 검사합니다.
-2. **최신 컷 기반 제작 및 세로 스크롤 편집 방식**(`docs/CUT_BASED_PRODUCTION.md`, `docs/CRAFT_REVIEW.md`, `docs/UPLOAD_DELIVERY.md`): 2026-10-17 완성한 꾸준툰 새로쓰기(최종 승인 65컷, 2026-10-21 높이·용량 조정본 13구간)의 컷 생성·선택·편집 경험을 바탕으로 정리한 신작 기준입니다. **작품과 의도 이해 → 전편의 감정·인과·보상 퇴고 → 장면 연결 → 컷 설계 → 전체 흐름/현재 구간/앞뒤 상태/정확한 대사/WHY를 담은 실제 입력 → 분리 가능한 1-2컷 시트 후보 생성 → 사용자 선택 → 컷별 크기·정렬·간격을 정한 세로 편집 → 승인본 보관** 순서로 진행합니다.
+2. [1-2컷 시트 + 세로 편집](CUT_BASED_PRODUCTION.md)은 선택 후 컷을 분리해 표시 크기·정렬·간격을 정합니다. 2026-10-17 완성한 꾸준툰 65컷에 쓴 방식입니다.
+3. [사전 칸 분할 전체 페이지](PREDIVIDED_LAYOUT_GUIDE.md)는 무문자 PNG로 칸과 공백을 먼저 잡습니다. [2026-12-31 특갤툰](https://gall.dcinside.com/thesingularity/1655371)에서 15페이지에 적용했습니다.
 
-공개 `validate_project.py`의 page ID 잠금 형식이 새 컷 시트 프로필이나 세로 편집·업로드 분할 단계를 자동으로 검증해 주지는 않습니다. 또한 특정 작품에서 쓴 `1024x1536` 크기, 컷 수, 고정 중앙 흰띠 폭, 인물 수 상한, 의상, 배율과 간격을 모든 작품의 공통 규칙으로 복사하지 않습니다.
+공개 `validate_project.py`의 page ID 잠금 형식이 칸 가이드 일치 여부나 컷 시트 구성, 세로 편집·업로드 분할 단계를 자동으로 검증해 주지는 않습니다. 또한 특정 작품에서 쓴 `1024x1536` 크기, 컷 수, 고정 중앙 흰띠 폭, 인물 수 상한, 의상, 배율과 간격을 모든 작품의 공통 규칙으로 복사하지 않습니다.
 
 다음 조건이 갖춰질수록 결과가 안정됩니다.
 
@@ -36,7 +38,8 @@
 | 파일럿 전달 확인과 사람의 후보 선별 | 필수 | 입력 누락이나 깨진 설정을 모른 채 대량 생성으로 확대함 |
 | continuity reference | 연속 장면에 필수 | 배경·군중·카메라가 컷마다 새로 리셋됨 |
 | turnaround/expression 보조 시트 | 권장 | 포즈 변화에서 캐릭터 정체성이 약해짐 |
-| 후속 식자 및 세로 편집·분할 도구 | 긴 한국어·최종 편집에 권장 | 이미지 모델의 한글 오탈자 위험 및 업로드 시 본문 자동 축소 문제 발생 |
+| 흰 말풍선 대사 일괄 재식자 도구와 글꼴 | 선택 후 대사 마감의 기본 | 육안으로 놓친 오탈자가 남을 수 있음 |
+| 별도 세로 편집·분할 도구 | 해당 편집·업로드 시 필요 | 원본 폭과 여백 보존, 분할 후 재결합 검사가 어려움 |
 
 ## 2. 고정 캐릭터는 먼저 레퍼런스를 준비한다
 
@@ -82,6 +85,7 @@ REF_GEM_IDENTITY_V1,CHAR_GEM_01,identity_primary,assets/characters/gem_identity_
 - `identity reference`: 캐릭터가 누구인지 고정합니다.
 - `turnaround/expression reference`: 체형 비율과 연기 범위를 보조합니다.
 - `style reference`: 선, 채색, 질감만 안내합니다.
+- `layout_guide`는 해당 페이지의 칸 경계와 여백을 안내합니다. 검토용 `_preview_grid.png`를 첨부하지 않습니다.
 - `scene-continuity reference`: 직전 장면의 무대, 군중, 카메라, 배치를 이어갑니다.
 
 직전 패널만 붙이고 identity reference를 빼면 캐릭터 얼굴과 복장이 서서히 변합니다. 반대로 캐릭터 시트만 붙이고 continuity reference를 빼면 같은 장소가 매번 새로 그려집니다. 연속 장면에서는 두 종류를 함께 씁니다.
@@ -92,7 +96,7 @@ REF_GEM_IDENTITY_V1,CHAR_GEM_01,identity_primary,assets/characters/gem_identity_
 - `same_scene_continuation`: 같은 장소·시간·배치·행동이 실제로 이어지는 관계.
 - `reused_shot_variation`: 같은 샷을 유지한 채 표정·소품·부분 동작만 변형하는 관계.
 
-독립 장면에는 identity reference만 사용합니다. 나머지 두 관계에는 identity reference를 유지하면서 scene reference를 함께 붙입니다. 작법 퇴고(`docs/CRAFT_REVIEW.md`) 단계에서 장면 이해에 꼭 필요한 발화자·상대·반응·핵심 볼거리는 살리되 불필요한 구경꾼이나 반복 배경을 줄여 두면 연속성 유지 부담도 함께 줄어듭니다.
+독립 장면에는 직전 장면 참조를 붙이지 않습니다. 칸 가이드와 스타일 참조는 필요에 따라 별도로 둡니다. 나머지 두 관계에는 identity reference를 유지하면서 scene reference를 함께 붙입니다. 작법 퇴고(`docs/CRAFT_REVIEW.md`) 단계에서 장면 이해에 꼭 필요한 발화자·상대·반응·핵심 볼거리는 살리되 불필요한 구경꾼이나 반복 배경을 줄여 두면 연속성 유지 부담도 함께 줄어듭니다.
 
 ## 4. 커뮤니티 소스도 사용자가 기준을 준다
 
@@ -180,7 +184,11 @@ Gemini를 호출할 수 없는 환경에서 다른 에이전트가 이 단계를
 - 파일이 생성됐고 바이트 크기·경로·요청 식별자가 기록됐는가.
 - 프롬프트 안에 작품 맥락, 장면 전후 상태, 정확한 대사, 화면 계약이 빠짐없이 들어 있는가.
 
-사용자의 시각 확인:
+에이전트는 생성본을 직접 열어 맥락·구도·칸·글자·손가락을 검수합니다. 임의 삭제·은닉·자동 탈락 없이 모든 원본을 페이지순으로 전달합니다. 최종 선택은 Director가 합니다.
+
+선택 후에는 기존 글자 유지 결정을 존중하고 [흰 말풍선 대사를 일괄 물리 재식자](BULK_PHYSICAL_RELETTERING.md)합니다. 그래픽·SFX·그림 보수 요청에만 [선택형 후수정](../harness/templates/post_selection_page_finish_request.md)을 사용합니다.
+
+사용자가 후보를 고를 때 볼 항목은 다음과 같습니다.
 
 - 캐릭터가 정본처럼 느껴지는가.
 - 표정과 장면의 말맛, 호흡이 살아 있는가.
@@ -193,10 +201,11 @@ Gemini를 호출할 수 없는 환경에서 다른 에이전트가 이 단계를
 저장소를 연결하거나 첨부한 뒤 아래 지시문을 에이전트에게 그대로 전달할 수 있습니다.
 
 ```text
-AGENTS.md, docs/BEFORE_YOU_START.md, docs/QUALITY_CONTRACT.md,
+AGENTS.md, docs/WORKFLOW.md, docs/BEFORE_YOU_START.md, docs/QUALITY_CONTRACT.md,
 docs/CUT_BASED_PRODUCTION.md, docs/CRAFT_REVIEW.md, docs/UPLOAD_DELIVERY.md,
 skills/community-webtoon-producer/SKILL.md를 먼저 끝까지 읽어라.
 
+사전 칸 분할은 docs/PREDIVIDED_LAYOUT_GUIDE.md, 흰 말풍선 마감은 docs/BULK_PHYSICAL_RELETTERING.md를 읽어라.
 내가 주는 소스와 캐릭터 레퍼런스를 먼저 점검하고, 반복 캐릭터의 role_id,
 reference_id, ref_role, SHA-256, visual_role_verified 상태를 매핑하라.
 레퍼런스가 없거나 사용자 승인이 없으면 캐릭터 일관성을 보장한다고 말하지 말고 멈춰라.
@@ -206,7 +215,7 @@ Gemini(AGY) 집필·검수 원출력 보존 -> 사람의 콘티 수정/최종 �
 text/cast/reference locks -> provider prompt -> strict pre-generation validation 순서로 진행하라.
 GPT/Codex의 자체 콘티 검사는 프론트 창작 품질 보증이 아니며 Gemini와 사람 검수를 대체할 수 없다.
 내가 명시적으로 생성 범위와 수량을 승인하기 전에는 이미지를 생성하지 마라.
-생성 후에는 후보를 임의 선별하지 말고 내가 직접 고를 수 있게 전달하라.
+생성 후에는 원본을 열어 검수하고 후보를 임의 선별하지 말고 내가 직접 고를 수 있게 전달하라.
 ```
 
 ## 10. 같은 결과를 보장할 수 없는 경우

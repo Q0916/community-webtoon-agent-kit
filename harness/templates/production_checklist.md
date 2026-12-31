@@ -6,20 +6,22 @@
 - 처음부터 끝까지 읽은 워크플로와 사용하는 매뉴얼:
 - 다음 행동 / 다음 읽을 문서:
 
+문서 경로는 키트 루트 기준이다. 양식을 작품 폴더로 복사했다면 링크도 해당 위치에 맞게 조정한다.
+
 ## 단계별 진행
 
 이번 작품의 매뉴얼·예시와 완료 조건을 연결한다. 각 단계 진입 시 해당 문서와 직전 결과를 읽고, 종료 시 실제 적용 결과로 체크한 뒤 다음 단계 문서를 읽는다. 유효한 통과 결과는 재사용하고 변경의 영향을 받는 항목만 다시 확인한다. 공개 검증기(`validate_project.py` 등)의 `PASS`나 자료 첨부 자체를 창작 퇴고나 실제 화면 확인으로 대신하지 않는다.
 
 | 상태 | 단계 | 진입 시 읽을 매뉴얼·예시 | 이번 완료 조건 | 결과물·적용 근거 / 남은 문제 |
 |---|---|---|---|---|
-| [ ] | 0 처음부터 끝까지 읽고 준비 | `docs/WORKFLOW.md`, `docs/CUT_BASED_PRODUCTION.md` | 이번 작품용 읽기 지도와 체크리스트 | |
+| [ ] | 0 처음부터 끝까지 읽고 준비 | `docs/WORKFLOW.md`, `docs/CUT_BASED_PRODUCTION.md` | 사전 칸 분할 전체 페이지 / 1-2컷 시트 / 기존 전체 페이지 중 선택, 읽기 지도와 체크리스트 | |
 | [ ] | 1 소재·의도 합의 | `docs/CREATIVE_CONTINUITY.md`, `docs/CREATIVE_ROLES.md` | 작품 의도·독자 보상·위임 범위 확인 | |
-| [ ] | 2 콘티·퇴고·컷 배분 | `docs/CRAFT_REVIEW.md`, `docs/PANEL_LAYOUT_REVISION.md` | 전편→장면→컷 퇴고 및 콘티 메모 기록 | |
-| [ ] | 3 실제 생성 입력 조립 | `docs/CUT_BASED_PRODUCTION.md`, `docs/PANELING_AND_PACING.md` | 전체 흐름·현재 구간·앞뒤 상태·정확한 대사·WHY·글자 가독성 목적 전달 | |
+| [ ] | 2 콘티·퇴고·컷 배분 | `docs/CRAFT_REVIEW.md`, `docs/PANEL_LAYOUT_REVISION.md`, [사전 칸 분할](../../docs/PREDIVIDED_LAYOUT_GUIDE.md) | 전편→장면→컷 퇴고 및 콘티 메모 기록 | |
+| [ ] | 3 실제 생성 입력 조립 | `docs/CUT_BASED_PRODUCTION.md`, `docs/PANELING_AND_PACING.md` | 전체 흐름·현재 구간·앞뒤 상태·정확한 대사·WHY·글자 가독성 목적 전달, 칸 가이드 사용 시 해당 페이지 한 장만 첨부 | |
 | [ ] | 4 생성·성공 원본 회수 | `docs/CUT_BASED_PRODUCTION.md` | 승인 수량·비용 범위 내 유효 후보 확보 및 늦은 성공 회수 | |
-| [ ] | 5 컷 분리·사용자 선택 | `docs/CUT_BASED_PRODUCTION.md` | 1-2컷 시트 분리 및 사용자 최종 후보 선택 | |
-| [ ] | 6 크기·위치·호흡 편집 | `docs/PANELING_AND_PACING.md`, `docs/UPLOAD_DELIVERY.md` | 기존 여백을 반영한 컷 사이 실제 거리·배율·좌우 정렬 편집 | |
-| [ ] | 7 최종 채택·완성 보관 | `docs/UPLOAD_DELIVERY.md` | 전체 보기본 보관, 무손실 여백 분할(디시 기준 20,000,000바이트 미만·세로 9,000px 이하 등), `freeze_completion.py` 해시 기록 | |
+| [ ] | 5 검수·선택 | `docs/QUALITY_CONTRACT.md` | 생성본 직접 검수, 임의 탈락 없이 전 후보 전달, Director 선택 | |
+| [ ] | 6 식자·세로 편집 | [흰 말풍선 일괄 재식자](../../docs/BULK_PHYSICAL_RELETTERING.md), `docs/PANELING_AND_PACING.md` | 대사 대조·보호 영역과 마스크 검사, 페이지 순서 또는 분리한 컷의 실제 거리·배율·정렬 확인 | |
+| [ ] | 7 최종 채택·완성 보관 | `docs/UPLOAD_DELIVERY.md` | 전체 보기본 보관, 페이지 경계나 흰 여백에서 무손실 분할 후 재결합 검증(디시 기준 20,000,000바이트 미만·세로 9,000px 이하 등), `freeze_completion.py` 해시 기록 | |
 
 ## 현재 단계의 실제 적용
 

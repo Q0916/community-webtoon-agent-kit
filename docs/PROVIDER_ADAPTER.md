@@ -2,7 +2,17 @@
 
 이 키트의 현재 검증된 기본 실제 이미지 실행기는 별도 설치하는 [**ima2-gen**](https://github.com/lidge-jun/ima2-gen)입니다. 실제 생성은 `ima2-gen`의 CLI/server 경로로 수행하며, 별도 shim이나 성공을 흉내 내는 우회 경로를 만들지 않습니다. 다른 provider/runtime으로 교체할 수는 있지만 아래 입력·증거 계약은 그대로 지켜야 합니다.
 
-공개 저장소(`Q0916/community-webtoon-agent-kit`)는 Python 3.10+ 표준 라이브러리 기반의 초기화·검증·동결 스크립트(`init_project.py`, `validate_project.py`, `provider_instruction_integrity.py`, `freeze_completion.py`, `verify_repository.py`)만 제공합니다. 생성 runner, 누적 receipt 분석기, 1-2컷 시트 분리·재배치 도구, 업로드 무손실 분할 도구는 공개 키트 자체에 포함되지 않습니다.
+공개 저장소(`Q0916/community-webtoon-agent-kit`)는 Python 3.10+ 표준 라이브러리 기반의 초기화·검증·동결 스크립트(`init_project.py`, `validate_project.py`, `provider_instruction_integrity.py`, `freeze_completion.py`, `verify_repository.py`) 5개를 제공합니다. 선택형 이미지 처리 도구 2개로 [layout_primitives.py](PREDIVIDED_LAYOUT_GUIDE.md)(Pillow), [bulk_reletter.py](BULK_PHYSICAL_RELETTERING.md)(Pillow·NumPy·SciPy·fontTools)를 포함합니다. 생성 runner, 누적 receipt 분석기, 1-2컷 시트 분리·재배치 도구, 업로드 무손실 분할 도구는 공개 키트 자체에 포함되지 않습니다.
+
+## 2026-12-31 운영 기록
+
+공식 `ima2-gen` CLI와 서버 버전을 일치시킵니다. 당시 확인한 조합은 3.26.12, OAuth, direct, inline UTF-8 본문, quality high입니다. 독립 요청(`n=1`)을 병렬 버스트로 제출했습니다. 다른 버전에서는 해당 CLI 도움말로 지원 옵션을 확인합니다.
+
+- 일상 배치 준비 워커는 `--reasoning medium`으로 직전 성공 러너를 재사용합니다. 이번 원문·범위·첨부 순서·저장 위치·버전을 대조한 뒤 새 요청을 만듭니다. 이전 작업 목록을 그대로 재제출하지 않습니다.
+- 정밀 시각·식질 검수 워커는 `--reasoning high`를 씁니다. 두 값은 워커의 추론 설정입니다. 이미지 품질과 direct 요청 메타데이터는 별도로 기록합니다.
+- [사전 칸 분할 전체 페이지](PREDIVIDED_LAYOUT_GUIDE.md)는 해당 페이지의 무문자 PNG 한 장만 칸 안내용 `--ref`로 첨부합니다. 본문에 첨부 번호와 역할 `layout_guide`, 넘쳐도 되는 선과 여백의 목적을 명시합니다. `_preview_grid.png`는 검토 전용입니다. 가이드를 연속 장면 참조로 계산하지 않습니다.
+
+## 실행 경로와 본문
 
 기본 실행 예시는 `ima2 gen "..."`이며 설치형 CLI가 없으면 `npx ima2-gen <command>`를 사용합니다. 서버 주소가 필요할 때는 실행 출력이나 `ima2`의 server state를 확인하고 특정 포트를 임의로 가정하지 않습니다.
 
@@ -10,13 +20,13 @@
 
 프롬프트 앞부분에는 작품 전체 흐름과 의도, 현재 구간의 인과적 역할과 앞뒤 상태, 정확한 대사와 가독성 목적, 표현 예산의 WHY와 협력 요청, 채택 배치와 대응 원문을 먼저 둡니다. 그 뒤에 승인된 provider 전문과 필요한 콘티·원문을 실제로 넣습니다. 긴 입력을 줄여야 할 때는 확인된 중복과 뒤쪽 부록부터 검토하며, 앞에 놓인 이유(WHY)와 승인 문구를 자동 요약하지 않습니다.
 
-기존 전체 페이지 프로필에 적힌 60%/78% 표현 예산은 작업 가설이지 provider 내부 토큰이나 기제를 계측한 사실이 아닙니다. 또한 전체 페이지 프로필의 예산 비율이나 특정 작품의 크기·여백 수치를 새 컷 시트 프로필(`docs/CUT_BASED_PRODUCTION.md`)과 억지로 합치지 않고 구별해 다룹니다.
+기존 전체 페이지 프로필에 적힌 60%/78% 표현 예산은 작업 가설이지 provider 내부 토큰이나 기제를 계측한 사실이 아닙니다. 또한 전체 페이지 프로필의 예산 비율이나 특정 작품의 크기·여백 수치를 사전 칸 분할이나 [컷 시트](CUT_BASED_PRODUCTION.md)와 억지로 합치지 않고 구별해 다룹니다.
 
 실행기가 반환하는 `revisedPrompt` 등 실제 전송 증거와 원본을 대조합니다. 파일 해시 일치, 본문 전달 성공, 창작 품질 합격은 서로 다른 확인 단계입니다. 요청한 모델이 보이지 않을 때는 기존에 성공했던 서버의 실행기와 카탈로그를 먼저 확인하며, 모델을 조용히 바꾸거나 설치·공유 서버 구성을 임의로 변경하지 않습니다.
 
 ## 입력
 
-- provider-bound prompt 한 개 (기존 전체 페이지 프로필의 페이지 프롬프트 또는 `docs/CUT_BASED_PRODUCTION.md`의 분리 가능한 1-2컷 시트 프롬프트)
+- provider-bound prompt 한 개 (사전 칸 분할 전체 페이지, 1-2컷 시트, 기존 전체 페이지 중 해당 단위)
 - generation plan에 기록된 실제 `runtime` 이름(기본값 `ima2-gen`)
 - 작품 전체 이야기, 독자 감정 순서, 현재 구간/장면의 이유와 앞뒤 상태, 정확한 대사, `fact`/`MSG` 경계
 - generation plan에 잠근 `scene_relation`
@@ -26,7 +36,7 @@
 - 기술 사전검사 결과
 - 사용자의 현재 생성 수량·범위 승인 근거
 
-각 프롬프트는 다른 전역 문서를 읽지 않아도 그 자체로 완결되어야 합니다. 기존 전체 페이지 프로필을 검증할 때는 `COMMUNITY_TOON_GENERATION_CONTRACT_V1` 블록과 작품 공통 이해, 페이지별 캐스트·텍스트·소품·구도 정보가 같은 `05_prompts/*.txt` 파일 안에 있어야 합니다. 공개 `validate_project.py`는 이 page ID 기반 기존 잠금을 검사하며, 새 컷 시트 프로필의 분리·편집 구성을 자동 검증한다고 주장하지 않습니다.
+각 프롬프트는 다른 전역 문서를 읽지 않아도 그 자체로 완결되어야 합니다. 기존 전체 페이지 프로필을 검증할 때는 `COMMUNITY_TOON_GENERATION_CONTRACT_V1` 블록과 작품 공통 이해, 페이지별 캐스트·텍스트·소품·구도 정보가 같은 `05_prompts/*.txt` 파일 안에 있어야 합니다. 공개 `validate_project.py`는 이 page ID 기반 기존 잠금을 검사하며, 가이드와 생성본의 일치나 컷 시트의 분리·편집 구성을 자동 검증한다고 주장하지 않습니다.
 
 어느 프로필이든 화면에 실제로 보일 면과 문자만 작화 묘사에 넣되, 소품이 등장하는 이야기상 이유와 모바일 축소 환경에서 글자·대비·말풍선 공간이 필요한 목적은 본문 맥락으로 분명히 전달합니다.
 
@@ -70,7 +80,7 @@ provider adapter는 가능한 범위에서 다음을 남깁니다.
 
 1. 한국어가 provider까지 손상 없이 전달됐는가?
 2. 올바른 레퍼런스 파일이 붙었는가?
-3. 흰 원고지 또는 분리 가능한 1-2컷 시트 구조가 prompt에 실제 포함됐는가?
+3. 선택한 페이지나 시트 구조가 prompt에 있고, 사전 칸 분할을 쓴다면 정확한 페이지 PNG가 첨부됐는가?
 4. 출력이 정상 완료됐는가?
 
 1-3은 첫 실행기 도입이나 입력 변경 시 실제 전달을 확인하는 기술 검증이고, 생성된 이미지의 매력과 채택 여부는 사람 검수입니다. 파일럿은 전달 확인 절차이지 이후 모든 본생성을 작은 배치로만 제한하라는 뜻이 아닙니다.
